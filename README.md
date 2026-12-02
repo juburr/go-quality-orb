@@ -116,7 +116,7 @@ Add the orb, install the tools, check the code. Copy this into `.circleci/config
 version: 2.1
 
 orbs:
-  go-quality: juburr/go-quality-orb@0.4.0
+  go-quality: juburr/go-quality-orb@0.4.1
 
 jobs:
   quality:
@@ -159,18 +159,18 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: juburr/go-quality-orb/actions/install@v0.4.0
+      - uses: juburr/go-quality-orb/actions/install@v0.4.1
         with:
           tools: go golangci-lint gotestsum
-      - uses: juburr/go-quality-orb/actions/fmt@v0.4.0
-      - uses: juburr/go-quality-orb/actions/mod_tidy@v0.4.0
-      - uses: juburr/go-quality-orb/actions/vet@v0.4.0
-      - uses: juburr/go-quality-orb/actions/lint@v0.4.0
-      - uses: juburr/go-quality-orb/actions/generate_check@v0.4.0
-      - uses: juburr/go-quality-orb/actions/test@v0.4.0
+      - uses: juburr/go-quality-orb/actions/fmt@v0.4.1
+      - uses: juburr/go-quality-orb/actions/mod_tidy@v0.4.1
+      - uses: juburr/go-quality-orb/actions/vet@v0.4.1
+      - uses: juburr/go-quality-orb/actions/lint@v0.4.1
+      - uses: juburr/go-quality-orb/actions/generate_check@v0.4.1
+      - uses: juburr/go-quality-orb/actions/test@v0.4.1
         with:
           race: "true"
-      - uses: juburr/go-quality-orb/actions/build@v0.4.0
+      - uses: juburr/go-quality-orb/actions/build@v0.4.1
         with:
           platforms: linux/amd64 linux/arm64
 ```
@@ -272,7 +272,7 @@ With `split_tests` and a parallelism above 1, each node runs its share of the pa
 ```yaml
 - go-quality/install:
     tools: go golangci-lint gotestsum
-    go_version: 1.27.3
+    go_version: 1.27.4
 ```
 
 `go` installs the official release archive into `$HOME/sdk/go`, verified against this orb's table and without root, and puts it first on the `PATH`, for machine executors and images without Go. The `go` command still switches to a newer release when a `go.mod`'s `go` or `toolchain` line asks for one, as `GOTOOLCHAIN` allows (Go checks those downloads against its checksum database); set `GOTOOLCHAIN=local` in the job to stop it.
@@ -345,7 +345,7 @@ Installs the tools named in `tools`, each verified against the orb's checksum ta
 | Parameter | Default | Description |
 | --- | --- | --- |
 | `tools` | `golangci-lint,gotestsum` | The tools to install, separated by commas or spaces: `go`, `golangci-lint`, `gotestsum`, `gofumpt`, `benchstat`. An unknown name fails the step. `go` installs first, so the rest find it. |
-| `go_version`, `golangci_lint_version`, `gotestsum_version`, `gofumpt_version`, `benchstat_version` | `1.27.3`, `2.15.0`, `1.13.0`, `0.12.0`, `0.0.0-20261009192801-be2c69fb417e` | Each tool's version, used when `tools` names it. benchstat's is a pseudo-version of `golang.org/x/perf`, which has no releases. |
+| `go_version`, `golangci_lint_version`, `gotestsum_version`, `gofumpt_version`, `benchstat_version` | `1.27.4`, `2.15.0`, `1.13.0`, `0.12.0`, `0.0.0-20261009192801-be2c69fb417e` | Each tool's version, used when `tools` names it. benchstat's is a pseudo-version of `golang.org/x/perf`, which has no releases. |
 | `install_path` | `$HOME/bin` | Absolute path of the directory to install golangci-lint, gotestsum, gofumpt and benchstat into, writable without root. Created if needed, and added to the `PATH` for later steps when it isn't already on it. |
 | `go_install_path` | `$HOME/sdk/go` | Absolute path of the Go installation (its `GOROOT`). It must be missing, hold no files, or be a Go installation `install_go` made before, which it replaces. Its `bin` directory is put first on the `PATH`. |
 | `verify_checksums` | `strict` | `strict`, `known_versions` or `false`, for every tool. See [Checksum Verification](#-checksum-verification). |
@@ -476,23 +476,23 @@ Each of the orb's commands has a GitHub Action of the same name. The actions run
 
 | Action | Orb command |
 | --- | --- |
-| `juburr/go-quality-orb/actions/configure_modules@v0.4.0` | [`go-quality/configure_modules`](#go-qualityconfigure_modules) |
-| `juburr/go-quality-orb/actions/install@v0.4.0` | [`go-quality/install`](#go-qualityinstall) |
-| `juburr/go-quality-orb/actions/install_go@v0.4.0`, `install_golangci_lint`, `install_gotestsum`, `install_gofumpt`, `install_benchstat` | [`go-quality/install_<tool>`](#go-qualityinstall_tool) |
-| `juburr/go-quality-orb/actions/fmt@v0.4.0` | [`go-quality/fmt`](#go-qualityfmt) |
-| `juburr/go-quality-orb/actions/mod_tidy@v0.4.0` | [`go-quality/mod_tidy`](#go-qualitymod_tidy) |
-| `juburr/go-quality-orb/actions/vet@v0.4.0` | [`go-quality/vet`](#go-qualityvet) |
-| `juburr/go-quality-orb/actions/lint@v0.4.0` | [`go-quality/lint`](#go-qualitylint) |
-| `juburr/go-quality-orb/actions/generate_check@v0.4.0` | [`go-quality/generate_check`](#go-qualitygenerate_check) |
-| `juburr/go-quality-orb/actions/test@v0.4.0` | [`go-quality/test`](#go-qualitytest) |
-| `juburr/go-quality-orb/actions/fuzz@v0.4.0` | [`go-quality/fuzz`](#go-qualityfuzz) |
-| `juburr/go-quality-orb/actions/bench@v0.4.0` | [`go-quality/bench`](#go-qualitybench) |
-| `juburr/go-quality-orb/actions/build@v0.4.0` | [`go-quality/build`](#go-qualitybuild) |
+| `juburr/go-quality-orb/actions/configure_modules@v0.4.1` | [`go-quality/configure_modules`](#go-qualityconfigure_modules) |
+| `juburr/go-quality-orb/actions/install@v0.4.1` | [`go-quality/install`](#go-qualityinstall) |
+| `juburr/go-quality-orb/actions/install_go@v0.4.1`, `install_golangci_lint`, `install_gotestsum`, `install_gofumpt`, `install_benchstat` | [`go-quality/install_<tool>`](#go-qualityinstall_tool) |
+| `juburr/go-quality-orb/actions/fmt@v0.4.1` | [`go-quality/fmt`](#go-qualityfmt) |
+| `juburr/go-quality-orb/actions/mod_tidy@v0.4.1` | [`go-quality/mod_tidy`](#go-qualitymod_tidy) |
+| `juburr/go-quality-orb/actions/vet@v0.4.1` | [`go-quality/vet`](#go-qualityvet) |
+| `juburr/go-quality-orb/actions/lint@v0.4.1` | [`go-quality/lint`](#go-qualitylint) |
+| `juburr/go-quality-orb/actions/generate_check@v0.4.1` | [`go-quality/generate_check`](#go-qualitygenerate_check) |
+| `juburr/go-quality-orb/actions/test@v0.4.1` | [`go-quality/test`](#go-qualitytest) |
+| `juburr/go-quality-orb/actions/fuzz@v0.4.1` | [`go-quality/fuzz`](#go-qualityfuzz) |
+| `juburr/go-quality-orb/actions/bench@v0.4.1` | [`go-quality/bench`](#go-qualitybench) |
+| `juburr/go-quality-orb/actions/build@v0.4.1` | [`go-quality/build`](#go-qualitybuild) |
 
 To upload golangci-lint's SARIF to GitHub code scanning (the job needs `permissions: security-events: write`), point the upload at the report:
 
 ```yaml
-      - uses: juburr/go-quality-orb/actions/lint@v0.4.0
+      - uses: juburr/go-quality-orb/actions/lint@v0.4.1
         with:
           report_only: "true"
       - uses: github/codeql-action/upload-sarif@v4
@@ -503,7 +503,7 @@ To upload golangci-lint's SARIF to GitHub code scanning (the job needs `permissi
 
 How they differ from the orb's commands:
 
-- **Versions.** An action is referenced by the repository's release tag, such as `v0.4.0`, the same tag the orb is published from. There is no moving major tag yet. For the strongest pinning, use the tag's commit SHA: `juburr/go-quality-orb/actions/lint@<sha> # v0.4.0`.
+- **Versions.** An action is referenced by the repository's release tag, such as `v0.4.1`, the same tag the orb is published from. There is no moving major tag yet. For the strongest pinning, use the tag's commit SHA: `juburr/go-quality-orb/actions/lint@<sha> # v0.4.0`.
 - **Inputs are strings.** Write booleans and numbers quoted, such as `report_only: "true"` or `coverage_min: "80"`. The scripts check every boolean and enum themselves.
 - **Environment variables.** The orb expands `$NAME` in its parameters with the CircleCI CLI, which GitHub's runners don't have, so the actions take values as they are. Use GitHub's expressions instead, such as `go_version: ${{ vars.GO_RELEASE }}`. For `configure_modules`' credentials, set the variables `username` and `password` name from secrets, at the job or step level.
 - **Artifacts.** A command that stores artifacts uploads `output_dir` with [`actions/upload-artifact`](https://github.com/actions/upload-artifact), even when the step fails, as an artifact named `go-quality-reports-<report_name>-` and a random suffix, since artifact names must be unique in a workflow run. There is no Tests tab: JUnit files are in `output_dir/junit/`, for any JUnit report action.
@@ -594,7 +594,7 @@ Each tool's `src/install/<tool>/install_hash.sh -v <version>` makes its table en
 
 | Tool | Versions in the table | Installed from | Checked against before an entry is added |
 | --- | --- | --- | --- |
-| Go | 1.26.0 – 1.26.10, 1.27.0 – 1.27.3 | The release archive from `dl.google.com/go` | The SHA-256 [go.dev](https://go.dev/dl/) publishes for it |
+| Go | 1.26.0 – 1.26.11, 1.27.0 – 1.27.4 | The release archive from `dl.google.com/go` | The SHA-256 [go.dev](https://go.dev/dl/) publishes for it |
 | golangci-lint | 2.10.0 – 2.15.0 | GitHub release archive | The SHA-256 in the release's `checksums.txt`, and GitHub's build attestation for it when `gh` is installed |
 | gotestsum | 1.12.0 – 1.13.0 | GitHub release archive | The SHA-256 in the release's `checksums.txt` |
 | gofumpt | 0.9.1 – 0.12.0 | GitHub release binary | gofumpt publishes no checksums, but builds reproducibly: the release tag is built again with the Go release the binary's build information names, which must give the same bytes |

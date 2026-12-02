@@ -73,7 +73,7 @@ parameters:
       verification and is not recommended.
   go_version:
     type: string
-    default: "1.27.3"
+    default: "1.27.4"
     description: The Go version, when tools names go. Environment variables are expanded.
   golangci_lint_version:
     type: string
